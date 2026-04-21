@@ -1,0 +1,26 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Character {
+  id      Int    @id @default(autoincrement())
+  name    String
+  type    String 
+  health  Float  
+  attack  Float  
+  defense Float  
+  speed   Float  
+}
+
+model Battle {
+  id             Int  @id @default(autoincrement())
+  character_1_id Int  
+  character_2_id Int  
+  winner_id      Int  
+  turns          Int  
+}
